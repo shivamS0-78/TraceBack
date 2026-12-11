@@ -4,6 +4,7 @@ import io from 'socket.io-client';
 import { toast } from 'react-toastify';
 import { getUnreadCount } from '../services/notificationService';
 import { getUnreadMessagesCount } from '../services/conversationService';
+import { BACKEND_URL } from '../utils/constants';
 
 export const AuthContext = createContext();
 
@@ -86,8 +87,7 @@ export function AuthProvider({ children }) {
 
     if (user && user.id) {
       const isProduction = !import.meta.env.DEV;
-      const baseUrl = import.meta.env.VITE_REACT_APP_BACKEND_URL || 'http://localhost:5000';
-      const backendUrl = isProduction ? baseUrl.replace(/^http:/, 'https:') : baseUrl;
+      const backendUrl = isProduction ? BACKEND_URL.replace(/^http:/, 'https:') : BACKEND_URL;
       console.log('Initializing Socket.IO connection to:', backendUrl);
 
       const newSocket = io(backendUrl, {

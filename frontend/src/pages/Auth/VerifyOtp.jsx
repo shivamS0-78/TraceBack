@@ -25,8 +25,6 @@ function VerifyOtp() {
   const navigate = useNavigate();
   const { login: setAuth } = useContext(AuthContext);
 
-  const bannerUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1').replace('/api/v1', '') + '/uploads/fudbanner.png';
-
   useEffect(() => {
     if (!email) {
       toast.error('No email provided for verification');
@@ -101,12 +99,9 @@ function VerifyOtp() {
       {/* Dynamic Background Banner */}
       <div className="absolute inset-0 z-0 bg-[#0a0a0c]">
         <img 
-          src={bannerUrl} 
-          alt="Banner" 
+          src="/assets/Gemini_Generated_Image_uylyrwuylyrwuyly.webp" 
+          alt="TraceBack background" 
           className="w-full h-full object-cover opacity-60 mix-blend-overlay"
-          onError={(e) => {
-            e.target.src = "/assets/fud_main_gate.png";
-          }}
         />
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/60 via-[#0a0a0c]/80 to-[#0a0a0c] backdrop-blur-[2px]" />
       </div>

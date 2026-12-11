@@ -38,5 +38,12 @@ Use Cloudinary for image hosting.
 ## 🚀 Production Deployment Notes
 When deploying to a platform like Render or Railway:
 1. Ensure `NODE_ENV` is set to `production`.
-2. Ensure `FRONTEND_URL` and `ALLOWED_ORIGINS` are correctly set to your Vercel URL.
+2. Ensure `FRONTEND_URL` and `ALLOWED_ORIGINS` are correctly set to your Vercel URL (without trailing slashes).
 3. Ensure the database user has access from your deployment IPs (likely "Allow access from anywhere" in Atlas).
+
+---
+
+## 🖥️ Frontend Environment Variables (`frontend/.env` / Vercel)
+- `VITE_API_URL`: Full API base URL of your backend (e.g., `https://your-app.onrender.com/api/v1`). Socket.IO automatically derives the root backend URL from this by stripping `/api/v1`.
+- `VITE_BACKEND_URL` *(optional)*: Explicit backend root URL for Socket.IO if your API base differs from the default derivation.
+- `VITE_GOOGLE_CLIENT_ID`: Google OAuth2 Client ID for the frontend Google Login button.

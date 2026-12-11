@@ -38,8 +38,6 @@ function Login() {
     return () => clearTimeout(timer);
   }, []);
 
-  const bannerUrl = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1').replace('/api/v1', '') + '/uploads/fudbanner.png';
-
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   const handleSubmit = async (e) => {
@@ -110,10 +108,9 @@ function Login() {
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
-          src="/assets/Reunite_handoff_image.png"
-          alt="Reunite handoff scene"
+          src="/assets/Gemini_Generated_Image_uylyrwuylyrwuyly.webp"
+          alt="TraceBack minimalist illustration"
           className="absolute inset-0 w-full h-full object-cover"
-          onError={(e) => { e.target.src = "/assets/fud_main_gate.png"; }}
         />
         <div className={`absolute inset-0 ${theme === 'dark' ? 'bg-gradient-to-r from-blue-900/75 to-blue-900/30' : 'bg-gradient-to-r from-blue-600/70 to-blue-500/40'}`} />
         

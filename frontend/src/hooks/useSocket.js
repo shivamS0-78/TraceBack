@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import io from 'socket.io-client';
+import { BACKEND_URL } from '../utils/constants';
 
-const socket = io(import.meta.env.VITE_API_URL);
+const socket = io(BACKEND_URL);
 
 export const useSocket = () => {
   const [messages, setMessages] = useState([]);
