@@ -13,8 +13,7 @@ Use Cloudinary for image hosting.
 ## 🔐 JWT & Authentication
 - `JWT_SECRET`: A long, random string used to sign JWT tokens.
 - `JWT_EXPIRES_IN`: Expiration time for tokens (e.g., `1d` or `7d`).
-- `GOOGLE_CLIENT_ID`: Google OAuth2 Client ID (from Google Console).
-- `GOOGLE_CLIENT_SECRET`: Google OAuth2 Client Secret.
+- `REQUIRE_EMAIL_OTP`: Optional (`true` by default when `EMAIL_USER` & `EMAIL_PASSWORD` are set; set `false` for instant signup without email verification).
 
 ## 🗄️ Database
 - `MONGODB_URI`: Your MongoDB connection string (e.g., MongoDB Atlas).

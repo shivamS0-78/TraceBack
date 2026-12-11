@@ -3,33 +3,52 @@ const router = express.Router();
 const authController = require('../controllers/auth.controller');
 const { validate } = require('../middlewares/validate.middleware');
 const { authenticate } = require('../middlewares/auth.middleware');
-const { registerSchema, loginSchema, forgotPasswordSchema, verifyOtpSchema, resetPasswordSchema, twoFactorSchema, finalizeLoginSchema } = require('../schema/auth.schema');
+const { authRateLimiter } = require('../middlewares/rateLimit.middleware');
+const {
+  registerSchema,
+  loginSchema,
+  forgotPasswordSchema,
+  verifyOtpSchema,
+  resetPasswordSchema,
+  twoFactorSchema,
+  finalizeLoginSchema,
+} = require('../schema/auth.schema');
 
 // Register a new user
 router.post(
   '/register',
-  validate(registerSchema), // Validate request body
+  authRateLimiter,
+  validate(registerSchema),
   authController.register
 );
 
 // Authenticate a user
 router.post(
   '/login',
-  validate(loginSchema), // Validate request body
+  authRateLimiter,
+  validate(loginSchema),
   authController.login
 );
 
 // Finalize Login with 2FA
 router.post(
   '/login/finalize',
+  authRateLimiter,
   validate(finalizeLoginSchema),
   authController.finalizeLogin2FA
+);
+
+// Get current authenticated user
+router.get(
+  '/me',
+  authenticate,
+  authController.getMe
 );
 
 // Generate 2FA (Requires auth because user must be logged in to enable it)
 router.get(
   '/2fa/generate',
-  authenticate, 
+  authenticate,
   authController.generate2FA
 );
 
@@ -44,25 +63,25 @@ router.post(
 // Forgot Password - Send OTP
 router.post(
   '/forgot-password',
-  validate(forgotPasswordSchema), // Validate request body
+  authRateLimiter,
+  validate(forgotPasswordSchema),
   authController.forgotPassword
 );
 
 // Verify OTP
 router.post(
   '/verify-otp',
-  validate(verifyOtpSchema), // Validate request body
+  authRateLimiter,
+  validate(verifyOtpSchema),
   authController.verifyOtp
 );
 
 // Reset Password
 router.post(
   '/reset-password',
-  validate(resetPasswordSchema), // Validate request body
+  authRateLimiter,
+  validate(resetPasswordSchema),
   authController.resetPassword
 );
-
-// Google Auth Callback
-router.post('/google-login', authController.googleLogin);
 
 module.exports = router;

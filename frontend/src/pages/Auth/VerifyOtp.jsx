@@ -58,7 +58,7 @@ function VerifyOtp() {
       const response = await verifyOtp({ email, otp });
       if (response.status === 200) {
         if (isForgot) {
-          await resetPassword({ email, newPassword });
+          await resetPassword({ email, newPassword, resetToken: response.data.resetToken });
           toast.success('Password reset successfully!');
           setTimeout(() => navigate('/login'), 1500);
         } else {

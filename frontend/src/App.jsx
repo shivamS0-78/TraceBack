@@ -26,11 +26,9 @@ import VerifyOtp from "./pages/Auth/VerifyOtp";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { ThemeProvider } from "./context/ThemeContext";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 
 function App() {
 	return (
-    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
 		<ThemeProvider>
 			<AuthProvider>
 				<BrowserRouter>
@@ -148,7 +146,6 @@ function App() {
 				</BrowserRouter>
 			</AuthProvider>
 		</ThemeProvider>
-    </GoogleOAuthProvider>
 	);
 }
 

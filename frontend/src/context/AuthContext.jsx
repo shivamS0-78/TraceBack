@@ -4,6 +4,7 @@ import io from 'socket.io-client';
 import { toast } from 'react-toastify';
 import { getUnreadCount } from '../services/notificationService';
 import { getUnreadMessagesCount } from '../services/conversationService';
+import { getCurrentUser } from '../services/authService';
 import { BACKEND_URL } from '../utils/constants';
 
 export const AuthContext = createContext();
@@ -28,8 +29,30 @@ export function AuthProvider({ children }) {
   const socketRef = useRef(null);
 
   useEffect(() => {
-    console.log('Initializing auth state');
-    setLoading(false);
+    let isMounted = true;
+    const verifySession = async () => {
+      if (!token) {
+        if (isMounted) setLoading(false);
+        return;
+      }
+      try {
+        const res = await getCurrentUser();
+        if (isMounted && res.data?.user) {
+          setUser(res.data.user);
+        }
+      } catch (err) {
+        if (err.response?.status === 401 && isMounted) {
+          setToken(null);
+          setUser(null);
+        }
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
+    verifySession();
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {
