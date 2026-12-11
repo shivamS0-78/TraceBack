@@ -70,4 +70,17 @@ userSchema.pre('save', async function (next) {
   next();
 });
 
+userSchema.methods.comparePassword = function (candidatePassword) {
+  return bcrypt.compare(candidatePassword, this.password);
+};
+
+userSchema.methods.toJSON = function () {
+  const obj = this.toObject();
+  delete obj.password;
+  delete obj.twoFactorSecret;
+  delete obj.resetPasswordOtp;
+  delete obj.resetPasswordOtpExpiresAt;
+  return obj;
+};
+
 module.exports = mongoose.model('User', userSchema);

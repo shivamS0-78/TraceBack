@@ -107,7 +107,7 @@ const sendEmail = async (to, subject, templateName, templateData) => {
     }
 
     const mailOptions = {
-      from: `"Reunite" <${process.env.EMAIL_USER}>`,
+      from: `"TraceBack" <${process.env.EMAIL_USER}>`,
       to,
       subject,
       html,

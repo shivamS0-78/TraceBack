@@ -748,7 +748,10 @@ function AdminDashboard() {
 				password: accountForm.password,
 				role: accountForm.role,
 			});
-			const successMsg = `Account creation initiated for ${response.data.email}. An OTP has been sent to the email for verification.`;
+			const createdEmail = response.data.email || accountForm.email;
+			const successMsg = response.data.requiresVerification
+				? `Account creation initiated for ${createdEmail}. An OTP has been sent to the email for verification.`
+				: (response.data.message || `Account created successfully for ${createdEmail}.`);
 			if (!shownToasts.current.has(successMsg)) {
 				toast.success(successMsg);
 				shownToasts.current.add(successMsg);
@@ -762,8 +765,9 @@ function AdminDashboard() {
 				confirmPassword: "",
 				role: "admin",
 			});
-			// Redirect to OTP verification page
-			navigate(`/verify-otp?email=${encodeURIComponent(accountForm.email)}`);
+			if (response.data.requiresVerification) {
+				navigate(`/verify-otp?email=${encodeURIComponent(createdEmail)}`);
+			}
 		} catch (err) {
 			const errorMsg = "Failed to create account: " + (err.response?.data?.message || err.message);
 			if (!shownToasts.current.has(errorMsg)) {

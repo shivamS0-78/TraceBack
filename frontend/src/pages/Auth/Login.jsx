@@ -10,8 +10,6 @@ import { FiLock, FiMail } from 'react-icons/fi';
 import Modal from '../../components/common/Modal';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { GoogleLogin } from '@react-oauth/google';
-import { googleLogin as googleLoginService } from '../../services/authService';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function Login() {
@@ -61,7 +59,11 @@ function Login() {
         setTimeout(() => navigate('/home'), 300);
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Login failed.');
+      const details = err.response?.data?.details;
+      const detailMsg = Array.isArray(details) && details.length > 0
+        ? details.map((d) => d.message).filter(Boolean).join(', ')
+        : '';
+      toast.error(detailMsg || err.response?.data?.message || 'Login failed.');
     } finally {
       setLoading(false);
     }
@@ -78,21 +80,6 @@ function Login() {
       setTimeout(() => navigate('/home'), 300);
     } catch (err) {
       toast.error('Invalid code.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleSuccess = async (res) => {
-    setLoading(true);
-    try {
-      const response = await googleLoginService({ idToken: res.credential });
-      setAuth(response.data.authorization, response.data.user || null);
-      localStorage.setItem('token', response.data.authorization);
-      toast.success('Google login success!');
-      setTimeout(() => navigate('/home'), 300);
-    } catch (err) {
-      toast.error('Google login failed.');
     } finally {
       setLoading(false);
     }
@@ -224,23 +211,6 @@ function Login() {
                 >
                   {loading ? "Signing in..." : "Continue to Portal"}
                 </Button>
-
-                <div className="relative py-4">
-                  <div className={`absolute inset-0 flex items-center border-t ${theme === 'dark' ? 'border-slate-700/50' : 'border-slate-300'}`} />
-                  <div className={`relative flex justify-center text-xs font-bold uppercase tracking-widest ${theme === 'dark' ? 'text-slate-500' : 'text-slate-600'}`}>
-                    <span className={`px-4 ${theme === 'dark' ? 'bg-slate-900/80' : 'bg-white'}`}>Or continue with</span>
-                  </div>
-                </div>
-
-                <div className={`h-11 rounded-lg overflow-hidden border2 flex items-center justify-center transition-all ${theme === 'dark' ? 'border-slate-700/50 bg-slate-800/30 hover:bg-slate-800/50' : 'border-slate-300 bg-slate-50 hover:bg-slate-100'}`}>
-                  <GoogleLogin 
-                    onSuccess={handleGoogleSuccess} 
-                    theme="filled_black" 
-                    shape="pill" 
-                    width="100%"
-                    text="continue_with"
-                  />
-                </div>
               </motion.form>
             ) : (
               <motion.form
