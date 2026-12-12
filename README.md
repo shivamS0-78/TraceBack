@@ -1,4 +1,4 @@
-# 🧳 Reunite – FUD Lost & Found Management System
+# 🧳 TraceBack - Lost and Found Application
 
 ![MERN](https://img.shields.io/badge/Stack-MERN-green)
 ![Frontend](https://img.shields.io/badge/Frontend-React-blue)
@@ -73,23 +73,6 @@ User Login → Report Item → AI Matching → Submit Claim → Verify Ownership
 
 ---
 
-## 👥 Team & Roles
-
-| Name | Role |
-|------|------|
-| Samuel Usihyel Ali | Product Owner |
-| Abdulrazaq Isah | Scrum Master |
-| Nnabuko Chinonso | Frontend Lead |
-| Ekesili Mirabel | UI/UX Designer |
-| Tumbert Amir | Backend (Lost Items) |
-| Aliyu Haruna | Backend (Chat) |
-| Yekini Emmanuel | Backend (Found Items) |
-| Usman Aliyu | DevOps |
-| Aliyu Abdurrahman | Frontend (Search UI) |
-| Otuegbe Williams | Backend (Admin) |
-
----
-
 ## 🛠️ Installation & Setup
 
 ### 1. Clone the Repository
@@ -154,14 +137,6 @@ npm run dev
 
 ## 📜 License
 This project is developed strictly for academic purposes as part of the **FUD CSC323 Agile Development Team Project** course.
-
----
-
-## 🙌 Acknowledgment
-A special thank you to:
-* **Dr. Zaharadden Lawal:** For guidance and technical oversight.
-* **Our Agile Team:** For the collective effort in building a secure campus ecosystem.
-* **Federal University Dutse:** For providing the environment to innovate.
 
 ---
 
